@@ -1,0 +1,17 @@
+# Nur die neue Fassung "Prüfbericht" gehört ins Repo.
+# Alte Einzelseiten und Skripte aus black-magic-detailer (werden hier nicht geladen, ihre Assets fehlen):
+aktueller-stand.html
+felgen-4k.html
+finale-pc.html
+keramik-4k.html
+kofferraum-v4.html
+leder-anschluss-963.html
+leder-neu.html
+leder-v6.html
+politur-4k.html
+ambience.css
+ambience.js
+hero.js
+media-config.js
+# Vergleichsseite Bildrand (nur lokal)
+muster-bildrand.html

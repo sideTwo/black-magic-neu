@@ -1,0 +1,50 @@
+/* Full-frame film with compact, translucent captions. No reserved sidebar. */
+.has-inline-film .garage-intro,.has-inline-film .garage-vehicle,.has-inline-film .garage-origin{display:none}
+.has-inline-film .garage-image{visibility:hidden}
+.has-inline-film .garage-scene{height:calc(100svh - var(--hero-header-height));min-height:0}
+.has-inline-film .garage-photo{height:100%}
+.has-inline-film .garage-inline-screen{inset:0;width:100%;height:100%;background:#080a0b}
+.garage-inline-screen video,.garage-inline-screen>img{object-fit:cover;object-position:center}
+.garage-inline-screen .camera-film-inline{background-size:cover;background-position:center}
+.garage-inline-screen .camera-film-inline video{object-fit:cover;object-position:center}
+.service-cinema.cinema-embedded[open]{position:absolute;inset:0;z-index:4;width:100%;height:100%;max-height:none;padding:0;border:0;background:transparent;color:#eeeae2;overflow:visible;pointer-events:none}
+.service-cinema.cinema-embedded .cinema-top{display:none}
+.service-cinema.cinema-embedded .cinema-body{display:block}
+.service-cinema.cinema-embedded .film-reading-panel{position:absolute;left:24px;bottom:90px;display:block;width:340px;max-width:calc(100% - 48px);padding:18px 20px;border:1px solid #eeeae22b;border-radius:14px;background:rgba(8,12,15,.76);box-shadow:0 6px 24px #0003;pointer-events:auto}
+.garage[data-film-service="polish"] .film-reading-panel,.garage[data-film-service="cargo"] .film-reading-panel{left:auto;right:24px}
+
+.service-cinema.cinema-embedded .cinema-info{padding:0}
+.service-cinema.cinema-embedded .cinema-info h2{font-size:16px;line-height:1.15;margin:0 0 10px;color:#dfc38e}
+.service-cinema.cinema-embedded .film-steps{display:flex;gap:6px;margin:0 0 12px}
+.service-cinema.cinema-embedded .film-steps[hidden]{display:none}
+.service-cinema.cinema-embedded .film-steps button{width:auto;flex:1;min-height:40px;padding:6px;font-size:12px;line-height:1.3}
+.service-cinema.cinema-embedded .film-caption{padding:0}
+.service-cinema.cinema-embedded .film-caption h3{font-size:21px;line-height:1.2;margin:0 0 10px}
+.service-cinema.cinema-embedded .film-caption p{font-size:15px;line-height:1.55;margin:0;color:#f0ede7}
+.service-cinema.cinema-embedded .film-compare-cta{margin-top:12px;font-size:13px}
+.service-cinema.cinema-embedded .film-player-actions{position:absolute;inset:auto 16px 16px auto;width:320px;max-width:calc(100% - 84px);display:flex;flex-direction:row;align-items:stretch;gap:6px;padding:0;margin:0;border:0;background:transparent;pointer-events:auto}
+.service-cinema.cinema-embedded .film-player-actions>p{display:none}
+.service-cinema.cinema-embedded .film-player-actions>:is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:1;width:0;min-width:0;min-height:46px;padding:8px 5px;margin:0;border:1px solid #eeeae244;border-radius:8px;background:rgba(8,12,15,.8);color:#eeeae2;font:600 12px/1.3 Manrope,Arial,sans-serif;text-align:center;text-decoration:none}
+.service-cinema.cinema-embedded .film-player-actions #cinema-close{background:#c9ab77;color:#101112;border-color:#c9ab77}
+.service-cinema.cinema-embedded .film-player-actions .film-contact-label{font:inherit}
+.service-cinema.cinema-embedded .film-player-actions .ui-icon{display:none}
+.service-cinema.cinema-embedded .film-player-actions>:is(a,button):focus-visible{outline:3px solid #eeeae2;outline-offset:3px}
+.service-cinema.cinema-embedded #fullscreen-access{position:absolute;inset:auto auto 16px 12px;width:52px;height:46px;pointer-events:auto}
+.service-cinema.cinema-embedded #fullscreen-access .site-fullscreen{opacity:1}
+@media(max-width:760px){
+ .garage-inline-screen video,.garage-inline-screen>img,.garage-inline-screen .camera-film-inline video{object-fit:cover;object-position:center}
+ .garage-inline-screen .camera-film-inline{background-size:cover;background-position:center}
+ .service-cinema.cinema-embedded .film-reading-panel,.garage[data-film-service] .film-reading-panel{inset:auto 12px 82px 12px;width:auto;max-width:none;padding:14px 16px;background:rgba(8,12,15,.72)}
+ .service-cinema.cinema-embedded .film-caption h3{font-size:19px}
+ .service-cinema.cinema-embedded .film-caption p{font-size:15px;line-height:1.5}
+ .service-cinema.cinema-embedded .film-player-actions{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:600px){
+ .service-cinema.cinema-embedded .film-reading-panel{bottom:76px;padding:12px 16px;width:320px}
+ 
+ .service-cinema.cinema-embedded .film-caption h3{font-size:18px;margin-bottom:8px}
+ .service-cinema.cinema-embedded .film-caption p{font-size:14px;line-height:1.45}
+ .service-cinema.cinema-embedded .film-steps{margin-bottom:8px}
+ .service-cinema.cinema-embedded .film-steps button{min-height:36px}
+}
+@media(max-width:760px) and (max-height:600px){.service-cinema.cinema-embedded .film-reading-panel,.garage[data-film-service] .film-reading-panel{inset:auto 12px 76px;width:auto}}
