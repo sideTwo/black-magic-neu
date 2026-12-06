@@ -210,11 +210,25 @@
 
 /* Bilder als Objekt mit Lichtschein: leicht gerundet, feine Lichtkante, Tiefe nach unten.
    --pb-schein setzt pruefbericht.js aus den Farben des Bildes (oben links / unten rechts), ohne JS bleibt nur der Schatten. */
-.pb-foto, .pb-vergleich__flaeche, .pb-liste__bild, .pb-tisch__rahmen, .pb-tim__bild {
+.pb-foto, .pb-vergleich__flaeche, .pb-liste__bild, .pb-tisch__rahmen, .pb-tim__bild, .pb-wischer {
   border-radius: 10px; isolation: isolate;
   box-shadow: var(--pb-schein, 0 0 0 transparent, 0 0 0 transparent), 0 30px 60px -20px #000, 0 12px 24px -12px #000c;
 }
-.pb-foto::after, .pb-vergleich__flaeche::after, .pb-liste__bild::after, .pb-tisch__rahmen::after, .pb-tim__bild::after {
+.pb-foto::after, .pb-vergleich__flaeche::after, .pb-liste__bild::after, .pb-tisch__rahmen::after, .pb-tim__bild::after, .pb-wischer::after {
   content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none;
   box-shadow: inset 0 0 0 1px #ffffff1a, inset 0 1px 0 #ffffff26;
 }
+
+/* Akte 05: Tankmulde als Wischer (Vorher links, Nachher rechts). Ohne JS bleibt der Regler bedienbar, nur das Ziehen per Zeiger fehlt. */
+.pb-wischer-block { margin: 0; }
+.pb-wischer { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0d0e0e; touch-action: pan-y; }
+.pb-wischer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.pb-wischer__dreckig { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.pb-wischer__griff { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--pb-gold); box-shadow: 0 0 18px #c9ab7799; pointer-events: none; z-index: 3; }
+.pb-wischer__griff span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--pb-gold); background: #141516d9; color: var(--pb-gold); display: grid; place-items: center; box-shadow: 0 6px 18px #000a; }
+.pb-wischer__griff .ui-icon { width: 22px; height: 22px; }
+.pb-wischer__schild { position: absolute; top: 16px; z-index: 2; padding: 6px 11px; font: 700 11px/1 Manrope, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--pb-text); background: #141516b3; border-radius: 4px; pointer-events: none; }
+.pb-wischer__schild--links { left: 16px; }
+.pb-wischer__schild--rechts { right: 16px; }
+.pb-wischer__regler { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.pb-wischer:not([data-zeiger]):has(.pb-wischer__regler:focus-visible) { outline: 3px solid var(--pb-gold); outline-offset: 4px; }

@@ -48,13 +48,37 @@
       kasten.style.setProperty('--pb-schein', `-30px -20px 90px -26px ${ton(d, 0)}, 30px 24px 90px -26px ${ton(d, 12)}`);
     } catch { /* fremde Quelle: nur Schatten */ }
   };
-  [['.pb-foto', 'img'], ['.pb-vergleich__flaeche', '.pb-vorher img'], ['.pb-liste__bild', 'img'], ['.pb-tisch__rahmen', 'img'], ['.pb-tim__bild', 'img']]
+  [['.pb-foto', 'img'], ['.pb-vergleich__flaeche', '.pb-vorher img'], ['.pb-liste__bild', 'img'], ['.pb-tisch__rahmen', 'img'], ['.pb-tim__bild', 'img'], ['.pb-wischer', '.pb-wischer__sauber']]
     .forEach(([k, b]) => $$(k).forEach(kasten => {
       const img = kasten.querySelector(b);
       if (!img) return;
       img.addEventListener('load', () => scheinen(kasten, img));
       if (img.complete) scheinen(kasten, img);
     }));
+
+  /* Akte 05: Tankmulden-Wischer. Regler (Tastatur) + Ziehen per Maus/Finger an jeder Stelle des Bildes. */
+  $$('.pb-wischer').forEach(w => {
+    const regler = w.querySelector('.pb-wischer__regler');
+    const setzen = () => {
+      const v = Number(regler.value);
+      w.style.setProperty('--split', `${v}%`);
+      regler.setAttribute('aria-valuetext', `${v} Prozent Vorher, ${100 - v} Prozent Nachher`);
+    };
+    const ziehen = e => {
+      const r = regler.getBoundingClientRect();
+      regler.value = Math.round(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)));
+      setzen();
+    };
+    regler.addEventListener('input', setzen);
+    regler.addEventListener('keydown', () => delete w.dataset.zeiger);
+    regler.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      w.dataset.zeiger = ''; e.preventDefault(); regler.focus({ preventScroll: true }); regler.setPointerCapture(e.pointerId); ziehen(e);
+    });
+    regler.addEventListener('pointermove', e => { if (regler.hasPointerCapture(e.pointerId)) ziehen(e); });
+    regler.addEventListener('pointerup', e => { if (regler.hasPointerCapture(e.pointerId)) regler.releasePointerCapture(e.pointerId); });
+    setzen();
+  });
 
   if (ruhig || !('IntersectionObserver' in window)) {
     document.querySelector('.pb-akte01')?.classList.add('pb-befund');

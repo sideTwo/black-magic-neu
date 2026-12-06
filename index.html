@@ -38,8 +38,8 @@
   <script src="garage-media.js?v=portrait-20261201-1" defer></script><script src="garage-mobile.js?v=garage-104-durchgehend" defer></script><script src="video-start.js?v=110261116-1" defer></script><script src="garage.js?v=quality-20261201-1" defer></script><script src="services.js?v=leistungen-20261116" defer></script><script src="app.js?v=benz-studio-20261201-1" defer></script>
   <script src="fullscreen.js?v=garage-98" defer></script>
   <link rel="stylesheet" href="film-layout.css?v=overlay-20261201-2">
-  <link rel="stylesheet" href="pruefbericht.css?v=13">
-  <script src="pruefbericht.js?v=14" defer></script>
+  <link rel="stylesheet" href="pruefbericht.css?v=16">
+  <script src="pruefbericht.js?v=16" defer></script>
 </head>
 <body>
 <a class="skip" href="#projekte">Zum Inhalt</a>
@@ -178,14 +178,20 @@
 
     <article class="pb-akte pb-rein" aria-labelledby="akte-5">
       <div class="pb-akte__kopf">
-        <p class="pb-nr"><b>Akte 05</b> Škoda</p>
-        <h3 class="pb-akte__titel" id="akte-5">Lack<br><span>&amp; Cockpit.</span></h3>
-        <button class="pb-link" type="button" data-project="skoda" data-gallery="0">Beide Bilder ansehen <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+        <p class="pb-nr"><b>Akte 05</b> Außenpflege · Tankmulde</p>
+        <h3 class="pb-akte__titel" id="akte-5">Sorgfalt bis<br><span>in die Tankmulde.</span></h3>
+        <p>Glänzender Lack ist der Anfang. Zur Aufbereitung gehören auch die Stellen, an denen sich über die Jahre Spuren sammeln.</p>
       </div>
-      <div class="pb-akte__bilder pb-akte__bilder--zwei">
-        <button class="pb-foto pb-foto--gross" type="button" data-project="skoda" data-gallery="0" aria-label="Klare Reflexionen auf dunklem Lack. – Foto vergrößern"><img src="assets/projects/skoda-lackdetail-20261116-rekonstruiert-v2.webp" alt="Klare Spiegelungen auf einer dunklen Škoda-Motorhaube" loading="lazy" width="1448" height="1086" decoding="async"><span class="pb-foto__cap">Klare Reflexionen auf dunklem Lack.</span></button>
-        <button class="pb-foto" type="button" data-project="skoda" data-gallery="1" aria-label="Sitzflächen, Konsole und Cockpit. – Foto vergrößern"><img src="assets/projects/skoda-cockpit-20261116-rekonstruiert-v2.webp" alt="Škoda-Innenraum mit schwarzen Sitzen und Rautennähten" loading="lazy" width="1448" height="1086" decoding="async"><span class="pb-foto__cap">Sitzflächen, Konsole und Cockpit.</span></button>
-      </div>
+      <figure class="pb-wischer-block">
+        <div class="pb-wischer" style="--split:50%">
+          <img class="pb-wischer__sauber" src="assets/projects/detail-after-rekonstruiert-v2.webp" alt="Tankmulde nach der Reinigung – Foto von Tim, KI-nachbearbeitet" loading="lazy" width="1448" height="1086" decoding="async">
+          <img class="pb-wischer__dreckig" src="assets/projects/tankmulde-vorher-perspektive-v3.webp" alt="KI-Rekonstruktion der verschmutzten Tankmulde in gleicher Perspektive" loading="lazy" width="1448" height="1086" decoding="async">
+          <span class="pb-wischer__schild pb-wischer__schild--links">Vorher</span><span class="pb-wischer__schild pb-wischer__schild--rechts">Nachher</span>
+          <div class="pb-wischer__griff" aria-hidden="true"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+          <input class="pb-wischer__regler" type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Vergleich der Tankmulde" aria-describedby="wischer-hilfe" aria-valuetext="50 Prozent Vorher, 50 Prozent Nachher">
+        </div>
+        <figcaption class="pb-hinweis" id="wischer-hilfe">Balken ziehen oder Pfeiltasten nutzen. Vorher: KI-Rekonstruktion in gleicher Perspektive. Nachher: Tims Foto, KI-nachbearbeitet.</figcaption>
+      </figure>
     </article>
   </section>
 
