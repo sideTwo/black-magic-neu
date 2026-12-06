@@ -293,6 +293,17 @@
     fixedLabels.classList.toggle('is-visible', Boolean(step?.fixedComparison && video.currentTime >= (step.compareAt || 0)));
   }
   video.addEventListener('timeupdate', updateFixedLabels);
+  // Schleife ab step.loopFrom: Anfahrt läuft einmal, danach nur der Hin-und-zurück-Teil (Politur, 2026-12-06).
+  let loopFrom = 0;
+  const loopBack = () => { if (loopFrom && dialog.open) { video.currentTime = loopFrom; video.play().catch(() => {}); } };
+  video.addEventListener('ended', loopBack);
+  if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+    const watchLoop = (now, frame) => {
+      if (loopFrom && video.duration && frame.mediaTime >= video.duration - 1.5 / 24) video.currentTime = loopFrom;
+      video.requestVideoFrameCallback(watchLoop);
+    };
+    video.requestVideoFrameCallback(watchLoop);
+  }
   function setStep(index, autoplay = true, entering = false) {
     const service = media[selected];
     if (!service?.steps[index]) return;
@@ -331,7 +342,8 @@
       (selected === 'polish' && index === 2 ? conciseCopy.ceramic : conciseCopy[selected] || step.description);
     document.querySelector('#film-pending-text').textContent = step.pending || '';
     video.poster = step.poster;
-    video.loop = step.loop !== false;
+    loopFrom = step.loopFrom || 0;
+    video.loop = step.loop !== false && !loopFrom;
     video.defaultPlaybackRate = video.playbackRate = step.playbackRate || 1;
     video.style.transformOrigin = step.focus || '50% 50%';
     video.setAttribute('aria-label', `${service.title}: ${step.title}`);

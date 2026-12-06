@@ -7,5 +7,6 @@ window.BMD_MOBILE = {
   "assets/garage/leder-beifahrer-gesamt-v50-4k.mp4": "assets/garage/mobile/leder-beifahrer-gesamt-v50-mobile-1080p.mp4",
   "assets/garage/kofferraum-gesamt-v4-durchgehend-1080p.mp4": "assets/garage/kofferraum-gesamt-v4-durchgehend-1080p.mp4",
   "assets/garage/waesche-gesamt-v4-ohne-m-1080p.mp4": "assets/garage/waesche-gesamt-v4-ohne-m-1080p.mp4",
-  "assets/garage/keramik-gesamt-makro-v9-smooth-4k.mp4": "assets/garage/mobile/keramik-gesamt-makro-v9-smooth-mobile-1080p.mp4"
+  "assets/garage/keramik-gesamt-makro-v9-smooth-4k.mp4": "assets/garage/mobile/keramik-gesamt-makro-v9-smooth-mobile-1080p.mp4",
+  "assets/garage/politur-gesamt-v7-schleife-4k.mp4": "assets/garage/mobile/politur-gesamt-v7-schleife-mobile-1080p.mp4",
 };
