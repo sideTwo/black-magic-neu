@@ -1,5 +1,5 @@
 // All treatment films are silent web exports; the paint view is a comparison.
-// Politur: Anfahrt einmal, danach endlos hin und zurück; an beiden Wenden abbremsen, kurz halten, wieder anfahren (Film v7, Bauanleitung: Tim Bilder/Politur-Schleife-2026-12-06). Bilal, 2026-12-06.
+// Politur: Anfahrt einmal, danach endlos hin und zurück in normalem Tempo, an beiden Wenden 0,3 s Standbild (Film v7, Bauanleitung: Tim Bilder/Politur-Schleife-2026-12-06). Bilal, 2026-12-06.
 (() => {
 const ceramicComparison = {
   knowledge: 'wissen-keramik', title: 'Wasser trifft auf. Perlen rollen ab.', label: 'Abperlen',
