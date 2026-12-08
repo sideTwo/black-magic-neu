@@ -176,11 +176,69 @@
     if(!validateCar()){e.preventDefault();return}
     updatePreview();
   });
+  // Kanalwahl: WhatsApp (Nachricht vorbereiten) oder E-Mail (Versand über kontakt.php)
+  const kanalBlocks=[...form.querySelectorAll('[data-kanal-block]')];
+  const nameInput=document.getElementById('name'),mailInput=document.getElementById('email'),dsInput=document.getElementById('datenschutz');
+  const mailStatus=document.getElementById('mail-status'),mailSend=document.getElementById('mail-send');
+  const startTs=Math.floor(Date.now()/1000);
+  let sending=false,sent=false;
+  const kanal=()=>form.querySelector('[name="kanal"]:checked')?.value||'whatsapp';
+  function setKanal(){
+    const k=kanal();
+    kanalBlocks.forEach(block=>block.hidden=block.dataset.kanalBlock!==k);
+    document.getElementById('name-hint').textContent=k==='email'?'*':'optional';
+    if(k!=='email')['name','email','datenschutz'].forEach(id=>fieldError(id,''));
+  }
+  form.querySelectorAll('[name="kanal"]').forEach(radio=>radio.addEventListener('change',setKanal));
+  function fieldError(id,message){
+    const input=document.getElementById(id);
+    if(message)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');
+    document.getElementById(id+'-error').textContent=message;
+    return !message;
+  }
+  function validateMail(){
+    const email=mailInput.value.trim();
+    const checks=[
+      [nameInput,fieldError('name',nameInput.value.trim()?'':'Bitte gib deinen Namen an.')],
+      [mailInput,fieldError('email',!email?'Bitte gib deine E-Mail-Adresse an, damit Tim dir antworten kann.':(mailInput.validity.typeMismatch||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'Die E-Mail-Adresse sieht nicht richtig aus.':''))],
+      [dsInput,fieldError('datenschutz',dsInput.checked?'':'Bitte bestätige den Hinweis zum Datenschutz.')]
+    ];
+    const first=checks.find(([,ok])=>!ok);
+    if(first)first[0].focus();
+    return !first;
+  }
+  [nameInput,mailInput].forEach(input=>input.addEventListener('input',()=>{if(input.value.trim()&&input.hasAttribute('aria-invalid'))fieldError(input.id,'')}));
+  dsInput.addEventListener('change',()=>{if(dsInput.checked)fieldError('datenschutz','')});
+  async function sendMail(){
+    if(sending||sent||!validateMail())return;
+    sending=true;mailSend.disabled=true;mailStatus.textContent='Deine Anfrage wird gesendet …';
+    const headers={'X-Requested-With':'fetch'};
+    try{
+      // Token erst jetzt holen: Die Sitzung entsteht nur, wenn jemand wirklich per E-Mail sendet.
+      const t=await fetch('kontakt.php?token=1',{credentials:'same-origin',cache:'no-store',headers}).then(r=>r.json());
+      const data=new FormData();
+      const year=document.getElementById('year').value.trim();
+      data.set('name',nameInput.value.trim());data.set('email',mailInput.value.trim());
+      data.set('telefon',document.getElementById('telefon').value.trim());
+      data.set('betreff',car.value.trim()+(year?' ('+year+')':''));
+      data.set('nachricht',messageText());data.set('datenschutz','ja');
+      data.set('webseite',document.getElementById('webseite').value);
+      data.set('ts',String(startTs));data.set('token',t.token||'');
+      const answer=await fetch('kontakt.php',{method:'POST',body:data,credentials:'same-origin',headers}).then(r=>r.json());
+      mailStatus.textContent=answer.text;
+      if(answer.ok){sent=true;mailSend.closest('.kanal-block').classList.add('is-sent')}
+    }catch{
+      mailStatus.textContent='Senden ist gerade nicht möglich. Bitte schreib Tim per WhatsApp oder ruf an: 0178 5104313.';
+    }finally{
+      sending=false;mailSend.disabled=sent;
+    }
+  }
   form.addEventListener('submit',e=>{
     e.preventDefault();
     if(!validateCar()){showStep(0,false);return}
     const current=steps.findIndex(step=>!step.hidden);
     if(current<2){showStep(current+1);return}
+    if(kanal()==='email'){sendMail();return}
     const url=`https://wa.me/${phone}?text=${encodeURIComponent(messageText())}`;
     window.open(url,'_blank','noopener,noreferrer');
     status.textContent='Deine Nachricht ist für WhatsApp vorbereitet. Sende sie dort selbst ab.';

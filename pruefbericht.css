@@ -232,3 +232,21 @@
 .pb-wischer__schild--rechts { right: 16px; }
 .pb-wischer__regler { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .pb-wischer:not([data-zeiger]):has(.pb-wischer__regler:focus-visible) { outline: 3px solid var(--pb-gold); outline-offset: 4px; }
+
+/* Kontakt: Kanalwahl WhatsApp oder E-Mail (Bilal, 2026-12-08) */
+.kanal-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+.kanal-wahl legend { grid-column: 1 / -1; }
+.kanal-wahl label { margin: 0; }
+.kanal-wahl label > span { justify-content: center; font-weight: 600; }
+.kanal-block { margin-top: 18px; }
+.kanal-block .form-note { margin-top: 0; }
+.hp-feld { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-step .ds-check { display: flex; gap: 12px; align-items: flex-start; margin: 22px 0 4px; cursor: pointer; }
+.form-step .ds-check input { flex: 0 0 auto; width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--gold); }
+.form-step .ds-check span { font-size: .875rem; line-height: 1.55; color: var(--studio-secondary, #b8b2a7); }
+.form-step .ds-check a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.form-step .ds-check input[aria-invalid=true] { outline: 2px solid #ffb7a9; outline-offset: 2px; }
+#mail-status { min-height: 1.6em; margin-top: 12px; font-size: .9375rem; line-height: 1.6; }
+.kanal-block.is-sent #mail-status { color: var(--gold); font-weight: 600; }
+.kanal-block.is-sent .button { opacity: .5; }
+@media (max-width: 420px) { .kanal-wahl label > span { padding-inline: 10px; } }

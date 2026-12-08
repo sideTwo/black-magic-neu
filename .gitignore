@@ -15,3 +15,6 @@ hero.js
 media-config.js
 # Vergleichsseite Bildrand (nur lokal)
 muster-bildrand.html
+
+# Formular: Zähler der Ratenbremse (entsteht auf dem Server)
+.formular-tmp/
