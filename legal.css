@@ -13,3 +13,7 @@
 .legal-content a:hover, .legal-back:hover, .legal-footer a:hover { color: #c9ab77; }
 .legal-footer { padding: 24px 6%; border-top: 1px solid #3e4043; font-size: .75rem; line-height: 1.8; color: #bfbab1; }
 @media (max-width: 374px) { .legal-header { gap: 16px; } .legal-header img { width: 124px; } }
+
+/* Footer-Vermerk: sideTwo als Wortmarke wie im Logo (fette Grotesk, eng, einfarbig hell), ohne Unterstreichung (Bilal, 2026-12-20) */
+.st-marke { display: inline-block; margin-left: .12em; font: 700 1.2em/1 Arial, Helvetica, sans-serif; letter-spacing: -.05em; color: #f3f5f3; text-transform: none; vertical-align: -.05em; }
+a:has(> .st-marke) { text-decoration: none !important; }
