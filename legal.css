@@ -18,3 +18,5 @@
 .st-marke { display: inline-block; margin-left: .12em; font: 700 1.2em/1 Arial, Helvetica, sans-serif; letter-spacing: -.05em; color: #f3f5f3; text-transform: none; vertical-align: -.05em; }
 a:has(> .st-marke) { text-decoration: none !important; }
 .st-marke b { font-weight: inherit; color: #ef9e39; }
+.st-logo { display: inline-block; width: 1.5em; height: 1.5em; margin-left: .35em; border-radius: .25em; vertical-align: middle; }
+.st-logo + .st-marke { margin-left: .3em; }
