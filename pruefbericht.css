@@ -250,3 +250,8 @@
 .kanal-block.is-sent #mail-status { color: var(--gold); font-weight: 600; }
 .kanal-block.is-sent .button { opacity: .5; }
 @media (max-width: 420px) { .kanal-wahl label > span { padding-inline: 10px; } }
+
+/* Handy: Kreise am Auto ausblenden, die sechs Buttons unter dem Bild starten dieselben Filme (Bilal, 2026-12-20) */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .garage-hotspots, .garage-hint { display: none !important; }
+}
