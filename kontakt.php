@@ -6,7 +6,7 @@
 declare(strict_types=1);
 
 $EMPFAENGER = 'info@black-magic-detailer.de';
-$ABSENDER   = 'website@black-magic-detailer.de';   // Postfach der EIGENEN Domain – vor dem Livegang im KAS anlegen
+$ABSENDER   = 'info@black-magic-detailer.de';   // einziges Postfach der Domain (Bilal, 2026-12-20); Besucher steht in Reply-To
 $BETREFF    = 'Neue Anfrage über die Website';
 $DANKE_SEITE = 'danke.html';
 $MAX_PRO_STUNDE = 5;                   // bei Spam zuerst auf 2 senken
