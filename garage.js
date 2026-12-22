@@ -47,7 +47,6 @@
   const error = document.querySelector('#film-error');
   const retry = document.querySelector('#film-retry');
   const steps = document.querySelector('#film-steps');
-  const contact = document.querySelector('#film-contact');
   const learn = document.querySelector('#film-learn');
   const playerActions = dialog.querySelector('.cinema-bottom');
   playerActions.classList.add('film-player-actions');
@@ -423,9 +422,6 @@
     document.querySelector('#film-eyebrow').textContent = service.eyebrow;
     document.querySelector('#film-service-title').textContent = service.title.replace('Außenwäsche', 'Außen\u200bwäsche');
     document.querySelector('#film-service-copy').textContent = service.description;
-    contact.dataset.service = service.service;
-    contact.querySelector('.film-contact-label').textContent = 'Anfragen';
-    contact.setAttribute('aria-label', `${service.title} anfragen`);
     steps.replaceChildren();
     service.steps.forEach((step, index) => {
       const button = document.createElement('button'); button.type = 'button';
@@ -493,7 +489,6 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && inlineCinema && dialog.open) dialog.close();
   });
-  contact.addEventListener('click', () => { dialog.dataset.contactExit = 'true'; dialog.close(); });
   learn.addEventListener('click', event => {
     const entry = document.getElementById(learn.hash.slice(1));
     if (!entry?.matches('.knowledge-list details')) return;
