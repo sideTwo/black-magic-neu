@@ -14,7 +14,6 @@
     done = true;
     clearTimeout(deadline);
     clearTimeout(window.bmdIntroEscape);
-    try { sessionStorage.setItem('bmd-rolltor-v1', 'seen'); } catch (_) {}
     film.pause();
     pins.inert = false;
     const hadFocus = layer.contains(document.activeElement);

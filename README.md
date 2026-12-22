@@ -11,4 +11,4 @@ Die bisherige Seite liegt weiter unter `sideTwo/black-magic-detailer`.
 
 Webseite von sideTwo – https://sidetwo.de
 
-Rolltor-Intro: einmal pro Sitzung, stumm, überspringbar. Bewegungsreduktion, Datensparmodus und direkte Abschnittslinks führen sofort zum Hero; Lade-/Wiedergabefehler geben die Garage frei. Quelle: Kling-Clip A_continuo_745_0, 4,04 s / 1916×1080 / 24 fps. Hero verwendet die korrigierte Handfassung v5. Servicefilme unverändert.
+Rolltor-Intro: bei jedem neuen Seitenaufruf, stumm, überspringbar. Bewegungsreduktion, Datensparmodus und direkte Abschnittslinks führen sofort zum Hero; Lade-/Wiedergabefehler geben die Garage frei. Quelle: Kling-Clip A_continuo_745_0, 4,04 s / 1916×1080 / 24 fps. Hero verwendet die korrigierte Handfassung v5. Servicefilme unverändert.
